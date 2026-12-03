@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#08131f" />
+  <title>GB Keeper – Prototip</title>
+  <style>
+    :root{color-scheme:dark;--bg:#08131f;--panel:#102233;--panel2:#172d40;--text:#f2f7fa;--muted:#91a7b9;--line:#294256;--mint:#35d6c0;--blue:#779bff;--amber:#ffc56b;--shadow:0 12px 35px #02091355}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+    body.light{color-scheme:light;--bg:#f1f6f9;--panel:#fff;--panel2:#e8f0f4;--text:#142635;--muted:#667c8e;--line:#d6e2e9;--shadow:0 10px 28px #19344a12}
+    .shell{max-width:480px;min-height:100vh;margin:auto;padding:0 18px 98px}
+    header{display:flex;align-items:center;gap:11px;padding:22px 0 24px}.logo{height:40px;width:40px;border-radius:13px;background:var(--mint);color:#06201d;font-weight:900;display:grid;place-items:center;letter-spacing:-1px}
+    .brand{font-size:14px;font-weight:900;letter-spacing:1.5px}.tagline{font-size:11px;color:var(--muted)}.status{margin-left:auto;border-radius:999px;background:#163a38;color:var(--mint);font-size:9px;font-weight:800;letter-spacing:1px;padding:7px 10px}
+    h1{font-size:25px;line-height:1.15;margin:0 0 7px;letter-spacing:-.7px}h2{font-size:17px;margin:0 0 4px}p{margin:0}.sub{color:var(--muted);font-size:12px}.intro{margin-bottom:18px}
+    .card{background:var(--panel);border:1px solid #ffffff08;border-radius:22px;padding:18px;margin:14px 0;box-shadow:var(--shadow)}.label{font-size:10px;font-weight:800;letter-spacing:1.1px;color:var(--muted)}.big{font-size:34px;font-weight:850;letter-spacing:-1.3px;margin-top:3px}.row{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}.grow{flex:1;min-width:0}
+    .ring{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--mint) var(--progress,72%),var(--panel2) 0);position:relative;flex:none}.ring:before{content:"";position:absolute;inset:8px;background:var(--panel);border-radius:50%}.ring span{z-index:1;font-size:18px;font-weight:850}.bar{height:8px;border-radius:9px;background:var(--panel2);overflow:hidden}.bar>i{display:block;height:100%;width:0;background:var(--mint);border-radius:9px;transition:width .25s}
+    .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:9px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini{background:var(--panel);border:1px solid #ffffff08;padding:15px;border-radius:19px;min-width:0}.mini strong{display:block;font-size:22px;margin:6px 0 2px}.mini small{font-size:10px;color:var(--muted)}
+    .btn{border:0;border-radius:13px;padding:12px 14px;font:700 12px inherit;cursor:pointer;background:var(--mint);color:#06201d;transition:transform .15s}.btn:active{transform:scale(.98)}.btn.secondary{background:var(--panel2);color:var(--text)}.btn.ghost{background:transparent;color:var(--mint);border:1px solid var(--line)}.btn.full{width:100%}.actions{display:flex;gap:9px;margin:14px 0}.actions>*{flex:1}
+    nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:flex;justify-content:space-around;gap:2px;padding:10px 7px calc(11px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--panel) 95%,transparent);border-top:1px solid var(--line);backdrop-filter:blur(18px);z-index:10}
+    nav button{border:0;background:none;color:var(--muted);font:600 10px inherit;padding:7px 4px;min-width:57px;cursor:pointer}nav button.active{color:var(--mint)}nav b{display:block;font-size:18px;margin-bottom:3px}
+    .screen{display:none}.screen.active{display:block}.section-head{padding-top:18px;margin-bottom:14px}.section-head h1{font-size:24px}
+    label{display:block;color:var(--muted);font-size:11px;margin:12px 0 6px}input,select{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:12px;border-radius:12px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--mint)}.fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .switchline{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 0}.switchline span{font-size:13px}.switch{appearance:none;width:43px;height:25px;background:var(--panel2);border-radius:20px;position:relative;cursor:pointer;flex:none;border:1px solid var(--line)}.switch:before{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:var(--muted);transition:.2s}.switch:checked{background:#1b655b}.switch:checked:before{left:21px;background:var(--mint)}
+    .gift{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.gift:last-child{border:0}.gift .amount{font-weight:850;color:var(--mint);white-space:nowrap}.gift button{background:transparent;color:var(--amber);border:0;font:700 11px inherit;padding:7px;cursor:pointer}
+    .bars{height:165px;display:flex;gap:8px;align-items:end;justify-content:space-between;padding-top:16px}.barcol{flex:1;display:flex;align-items:center;flex-direction:column;justify-content:end;height:100%;gap:8px}.barcol i{width:100%;max-width:29px;min-height:4px;background:var(--blue);border-radius:8px 8px 3px 3px}.barcol:last-child i{background:var(--mint)}.barcol small{font-size:9px;color:var(--muted)}
+    .notice{font-size:11px;color:var(--muted);line-height:1.5;padding:12px 13px;border-radius:13px;background:var(--panel2);margin-top:12px}.notice.warn{color:var(--amber)}.toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,20px);background:#173c39;color:#b8fff3;border:1px solid #277f70;padding:10px 14px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:20;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+    .empty{color:var(--muted);font-size:12px;padding:18px 0;text-align:center}.range-wrap{margin:14px 0}.range-wrap input{padding:0;accent-color:var(--mint)}.foot{font-size:10px;color:var(--muted);padding:8px 2px 0}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="logo">GB</div><div><div class="brand">GB KEEPER</div><div class="tagline">İnternet kota yöneticisi</div></div><div class="status">PROTOTİP</div>
+    </header>
+
+    <section id="dashboard" class="screen active">
+      <div class="intro"><h1>İnternetin kontrol altında.</h1><p class="sub">Paket durumun tek ekranda.</p></div>
+      <div class="card">
+        <div class="row between">
+          <div class="grow"><div class="label">KALAN ANA PAKET</div><div class="big" id="remaining">21,60 GB</div></div>
+          <div class="ring" id="ring"><span id="percent">72%</span></div>
+        </div>
+        <div class="bar" style="margin-top:17px"><i id="monthbar"></i></div>
+        <div class="meta"><span id="usedline">Kullanılan 8,40 GB</span><span id="packline">Paket 30 GB</span></div>
+        <div class="notice">Bu ekrandaki sayılar etkileşimli prototip örnek verileridir. Android sürümü gerçek mobil veri sayacını okur.</div>
+      </div>
+      <div class="grid">
+        <div class="mini"><div class="label">BUGÜN</div><strong id="today">0,62 GB</strong><small id="todaylimit">Limit 1,20 GB</small><div class="bar" style="margin-top:12px"><i id="daybar"></i></div></div>
+        <div class="mini"><div class="label">DEVİR</div><strong id="carry">0,40 GB</strong><small>Biriken günlük hak</small><div class="bar" style="margin-top:12px"><i id="carrybar" style="background:var(--blue)"></i></div></div>
+      </div>
+      <div class="card"><div class="row between"><div><div class="label">HEDİYE İNTERNET</div><div class="big" style="font-size:24px" id="bonusTotal">2,00 GB</div><div class="sub">Süresi devam eden tanımlar</div></div><button class="btn secondary" onclick="go('gifts')">Yönet</button></div></div>
+      <div class="actions"><button class="btn" onclick="simulateUsage()">+0,20 GB tüketim dene</button><button class="btn secondary" onclick="go('quota')">Kota ayarları</button></div>
+      <p class="foot">Örnek paket yenileme günü: her ayın 1. günü</p>
+    </section>
+
+    <section id="quota" class="screen">
+      <div class="section-head"><h1>Kota yönetimi</h1><p class="sub">Günlük hakkını ve devir sistemini düzenle.</p></div>
+      <div class="card">
+        <h2>Günlük kullanım hedefi</h2><label for="daily">GB / gün</label><input id="daily" type="number" min="0.1" step="0.1" value="1.2" />
+        <div class="range-wrap"><label for="dailyRange">Hızlı ayar: <b id="dailyVal">1,2 GB</b></label><input id="dailyRange" type="range" min="0.2" max="10" step="0.1" value="1.2" /></div>
+      </div>
+      <div class="card">
+        <div class="switchline"><div><b>İnternet devretme</b><div class="sub">Kullanılmayan hak ertesi güne eklensin.</div></div><input class="switch" id="carryOn" type="checkbox" checked /></div>
+        <label for="cap">Birikim üst sınırı (GB)</label><input id="cap" type="number" min="0" step="0.1" value="3" />
+        <div class="meta"><span>Mevcut devir</span><b id="carryLabel">0,40 GB</b></div>
+      </div>
+      <div class="card"><h2>Saatlik internet oturumu</h2><p class="sub" style="margin-top:6px">Örneğin 3 saat boyunca toplam 2 GB. Bu prototip oturum süresini ve hakkını kaydeder; operatör seviyesinde saatlik kota kilidi uygulamaz.</p><button class="btn ghost full" style="margin-top:14px" onclick="go('gifts')">Süreli hak tanımla</button></div>
+      <button class="btn full" onclick="saveQuota()">Değişiklikleri kaydet</button>
+    </section>
+
+    <section id="gifts" class="screen">
+      <div class="section-head"><h1>Hediye internet</h1><p class="sub">Ek paketlerini ana kotadan ayrı kaydet.</p></div>
+      <div class="card">
+        <h2>Yeni internet tanımla</h2>
+        <label for="giftName">Paket adı</label><input id="giftName" value="Hediye internet" maxlength="35" />
+        <label for="giftGb">Miktar (GB)</label><input id="giftGb" type="number" min="0.01" step="0.01" value="1" />
+        <label for="giftDuration">Geçerlilik süresi</label><select id="giftDuration"><option value="1">1 saat</option><option value="3">3 saat</option><option value="24" selected>1 gün</option><option value="168">1 hafta</option><option value="720">30 gün</option></select>
+        <button class="btn full" style="margin-top:15px" onclick="addGift()">İnternet ekle</button>
+      </div>
+      <div class="card"><div class="row between"><h2>Kayıtlı paketler</h2><span class="sub" id="giftCount">0 paket</span></div><div id="giftList"></div></div>
+      <div class="notice warn">Hediye miktarı ve süresi ayrı saklanır. Operatörlerin ana paket/hediye paket kullanım önceliği farklı olabilir. Prototip, hediye kotasının operatör tarafından ne kadar tüketildiğini doğrulayamaz.</div>
+    </section>
+
+    <section id="stats" class="screen">
+      <div class="section-head"><h1>Kullanım analizi</h1><p class="sub">Son 7 gün ve mevcut fatura dönemi.</p></div>
+      <div class="card"><h2>Son 7 gün</h2><div class="bars" id="weekbars"></div><div class="notice">Grafik, prototipteki örnek tüketim geçmişini gösterir. Android uygulaması cihazın mobil veri istatistiklerini kullanır.</div></div>
+      <div class="grid"><div class="mini"><div class="label">BU AY</div><strong id="monthUsed">8,40 GB</strong><small>Mobil veri kullanımı</small></div><div class="mini"><div class="label">KALAN</div><strong id="monthRemain">21,60 GB</strong><small>Ana paket</small></div></div>
+      <div class="card"><h2>Takip kapsamı</h2><p class="sub">Gerçek cihaz ölçümü Android'in NetworkStatsManager API'siyle yapılır. Bazı üreticiler sayaçları gecikmeli güncelleyebilir.</p></div>
+    </section>
+
+    <section id="settings" class="screen">
+      <div class="section-head"><h1>Ayarlar</h1><p class="sub">Paket bilgilerini ve bildirimlerini düzenle.</p></div>
+      <div class="card"><h2>Ana paket</h2><div class="fieldrow"><div><label for="package">Aylık paket (GB)</label><input id="package" type="number" min="0.1" step="0.1" value="30" /></div><div><label for="renewal">Yenilenme günü</label><input id="renewal" type="number" min="1" max="28" value="1" /></div></div><button class="btn full" style="margin-top:15px" onclick="saveSettings()">Ayarları kaydet</button></div>
+      <div class="card"><h2>Bildirimler</h2><div class="switchline"><span>%50 kullanım uyarısı</span><input id="n50" class="switch" type="checkbox" checked /></div><div class="switchline"><span>%80 kullanım uyarısı</span><input id="n80" class="switch" type="checkbox" checked /></div><div class="switchline"><span>%100 kullanım uyarısı</span><input id="n100" class="switch" type="checkbox" checked /></div><div class="switchline"><span>Koyu tema</span><input id="dark" class="switch" type="checkbox" checked onchange="toggleTheme()" /></div></div>
+      <div class="card"><h2>Android izinleri ve sınırlar</h2><p class="sub">Gerçek mobil veri sayaçlarını okumak için Android kullanım erişimi gerekir. Kota dolduğunda normal bir uygulama mobil veriyi sistem ayarından doğrudan kapatamaz; üretici ve operatör izinleri buna engel olabilir.</p><div class="notice warn">Bu prototip mobil veriyi engellemez. Android sürümünde sistem izinleri ve üretici kısıtları ayrıca değerlendirilir.</div></div>
+    </section>
+  </main>
+  <nav>
+    <button class="active" data-screen="dashboard" onclick="go('dashboard')"><b>◉</b>Özet</button>
+    <button data-screen="quota" onclick="go('quota')"><b>◷</b>Kota</button>
+    <button data-screen="gifts" onclick="go('gifts')"><b>＋</b>Hediye</button>
+    <button data-screen="stats" onclick="go('stats')"><b>▥</b>Grafik</button>
+    <button data-screen="settings" onclick="go('settings')"><b>⚙</b>Ayarlar</button>
+  </nav>
+  <div class="toast" id="toast"></div>
+<script>
+  const defaults={pack:30,used:8.4,today:.62,daily:1.2,carry:.4,cap:3,carryOn:true,renewal:1,gifts:[{id:1,name:'Operatör hediyesi',gb:2,until:Date.now()+22*3600000,duration:'1 gün'}],n50:true,n80:true,n100:true,dark:true,week:[.9,1.3,.65,1.1,.42,.8,.62]};
+  let state;try{state={...defaults,...JSON.parse(localStorage.getItem('gbkeeper-demo')||'{}')}}catch(e){state={...defaults}}
+  const $=id=>document.getElementById(id);const fmt=n=>Number(n).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' GB';
+  function persist(){localStorage.setItem('gbkeeper-demo',JSON.stringify(state));render()}
+  function go(name){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.screen===name));if(name==='stats')renderBars();window.scrollTo({top:0,behavior:'smooth'})}
+  function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1900)}
+  function render(){let left=Math.max(0,state.pack-state.used),pct=Math.min(100,Math.round(left/Math.max(.1,state.pack)*100)),dayPct=Math.min(100,state.today/Math.max(.1,state.daily+state.carry)*100);$('remaining').textContent=fmt(left);$('percent').textContent=pct+'%';$('ring').style.setProperty('--progress',pct+'%');$('monthbar').style.width=(100-pct)+'%';$('usedline').textContent='Kullanılan '+fmt(state.used);$('packline').textContent='Paket '+fmt(state.pack);$('today').textContent=fmt(state.today);$('todaylimit').textContent='Limit '+fmt(state.daily+state.carry);$('daybar').style.width=dayPct+'%';$('carry').textContent=fmt(state.carry);$('carrybar').style.width=Math.min(100,state.carry/Math.max(.1,state.cap)*100)+'%';$('carryLabel').textContent=fmt(state.carry);let active=state.gifts.filter(g=>g.until>Date.now());$('bonusTotal').textContent=fmt(active.reduce((a,g)=>a+g.gb,0));$('giftCount').textContent=state.gifts.length+' paket';$('monthUsed').textContent=fmt(state.used);$('monthRemain').textContent=fmt(left);$('giftList').innerHTML=state.gifts.length?state.gifts.map(g=>`<div class="gift"><div class="grow"><b>${escapeHtml(g.name)}</b><div class="sub">${escapeHtml(g.duration)} · ${g.until>Date.now()?'Bitiş: '+new Date(g.until).toLocaleString('tr-TR'):'Süresi doldu'}</div></div><span class="amount">${fmt(g.gb)}</span><button onclick="removeGift(${g.id})">Sil</button></div>`).join(''):'<div class="empty">Henüz ek internet tanımlamadın.</div>';}
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  function simulateUsage(){state.used=Math.min(state.pack,state.used+.2);state.today+=.2;state.week[6]+=.2;persist();toast('Demo tüketim eklendi: 0,20 GB')}
+  function addGift(){let gb=Number($('giftGb').value),hours=Number($('giftDuration').value),name=$('giftName').value.trim()||'Hediye internet';if(!(gb>0)){toast('Geçerli bir GB miktarı gir.');return}state.gifts.push({id:Date.now(),name,gb,until:Date.now()+hours*3600000,duration:hours===1?'1 saat':hours===3?'3 saat':hours===24?'1 gün':hours===168?'1 hafta':'30 gün'});persist();toast('Hediye internet eklendi')}
+  function removeGift(id){state.gifts=state.gifts.filter(g=>g.id!==id);persist();toast('Paket silindi')}
+  function saveQuota(){let daily=Number($('daily').value),cap=Number($('cap').value);if(!(daily>0)||cap<0||!Number.isFinite(cap)){toast('Kota değerlerini kontrol et.');return}state.daily=daily;state.cap=cap;state.carryOn=$('carryOn').checked;state.carry=Math.min(state.carry,state.carryOn?cap:0);persist();toast('Kota ayarları kaydedildi')}
+  function saveSettings(){let pack=Number($('package').value),renewal=Number($('renewal').value);if(!(pack>0)||renewal<1||renewal>28){toast('Paket miktarı veya yenilenme günü geçersiz.');return}state.pack=pack;state.renewal=renewal;state.n50=$('n50').checked;state.n80=$('n80').checked;state.n100=$('n100').checked;state.dark=$('dark').checked;document.body.classList.toggle('light',!state.dark);persist();toast('Ayarlar kaydedildi')}
+  function toggleTheme(){state.dark=$('dark').checked;document.body.classList.toggle('light',!state.dark);persist()}
+  function renderBars(){let max=Math.max(...state.week,.1);$('weekbars').innerHTML=state.week.map((v,i)=>`<div class="barcol"><i style="height:${Math.max(4,v/max*100)}%"></i><small>${['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'][i]}</small></div>`).join('')}
+  $('daily').addEventListener('input',()=>{$('dailyRange').value=$('daily').value||.2;$('dailyVal').textContent=Number($('daily').value||0).toLocaleString('tr-TR',{maximumFractionDigits:1})+' GB'});$('dailyRange').addEventListener('input',()=>{$('daily').value=$('dailyRange').value;$('dailyVal').textContent=Number($('dailyRange').value).toLocaleString('tr-TR',{maximumFractionDigits:1})+' GB'});
+  $('daily').value=state.daily;$('dailyRange').value=state.daily;$('dailyVal').textContent=state.daily.toLocaleString('tr-TR')+' GB';$('cap').value=state.cap;$('carryOn').checked=state.carryOn;$('package').value=state.pack;$('renewal').value=state.renewal;$('n50').checked=state.n50;$('n80').checked=state.n80;$('n100').checked=state.n100;$('dark').checked=state.dark;document.body.classList.toggle('light',!state.dark);render();renderBars();
+</script>
+</body>
+</html>
